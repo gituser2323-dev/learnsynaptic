@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { projectsList, daysData } from "../data";
+import { Bot } from "lucide-react";
+import { daysData } from "../data";
 
 export function ProjectsCurriculum() {
-  const [activeDay, setActiveDay] = useState(5);
+  const [activeDay, setActiveDay] = useState(1);
   const activeDayData = daysData.find((d) => d.day === activeDay) ?? daysData[0];
 
   return (
@@ -21,33 +22,29 @@ export function ProjectsCurriculum() {
               margin: "0 0 12px",
             }}
           >
-            Eight Products. Zero Simulations.
+            Live Build. Zero Simulations.
           </h2>
           <p style={{ textAlign: "center", color: "var(--ink-600)", fontSize: 17, margin: "0 0 48px" }}>
-            Every one shipped, working, and yours to keep.
+            Built with you, working, and yours to keep.
           </p>
-          <div className="aib-3col" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 20 }}>
-            {projectsList.map((p) => {
-              const Icon = p.icon;
-              return (
-                <div key={p.title} className="aib-card aib-lift-card" style={{ padding: 26 }}>
-                  <div
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 14,
-                      background: "var(--icon-tile-bg)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <Icon size={20} color="var(--blue-600)" />
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: 16, marginTop: 16 }}>{p.title}</div>
-                </div>
-              );
-            })}
+          <div style={{ maxWidth: 360, margin: "0 auto" }}>
+            <div className="aib-card aib-lift-card" style={{ padding: 32, textAlign: "center" }}>
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 16,
+                  background: "var(--icon-tile-bg)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  margin: "0 auto",
+                }}
+              >
+                <Bot size={26} color="var(--blue-600)" />
+              </div>
+              <div style={{ fontWeight: 700, fontSize: 18, marginTop: 18 }}>{daysData[0].project}</div>
+            </div>
           </div>
         </div>
       </section>
@@ -64,7 +61,7 @@ export function ProjectsCurriculum() {
               margin: "0 0 48px",
             }}
           >
-            Seven Days. Seven Ships.
+            What You&apos;ll Build, Live.
           </h2>
           <div className="aib-day-grid" style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: 32 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
