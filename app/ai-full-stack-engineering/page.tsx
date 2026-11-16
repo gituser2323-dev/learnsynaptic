@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AiFullStackLandingPage } from "@/components/ai-full-stack-engineering/LandingPage";
-import { aibInter, aibPoppins } from "@/app/fonts";
+import { aibInter, aibPoppins } from "@/app/fonts/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: '/ai-full-stack-engineering' },

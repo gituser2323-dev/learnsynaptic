@@ -653,7 +653,7 @@ to-[#0D47D9]
           src="/learn.jpeg" // <-- replace with your image
           alt="Pratik Sabale"
           fill
-          priority
+          sizes="320px"
           className="
           object-cover
           transition-transform

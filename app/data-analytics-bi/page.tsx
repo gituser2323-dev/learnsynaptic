@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DataAnalyticsLandingPage } from "@/components/data-analytics-bi/LandingPage";
-import { aibInter, aibPoppins } from "@/app/fonts";
+import { aibInter, aibPoppins } from "@/app/fonts/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: '/data-analytics-bi' },

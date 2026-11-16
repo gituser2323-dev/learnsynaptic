@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GenaiLandingPage } from "@/components/genai/LandingPage";
-import { aibInter, aibPoppins } from "@/app/fonts";
+import { aibInter, aibPoppins } from "@/app/fonts/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: '/genai' },

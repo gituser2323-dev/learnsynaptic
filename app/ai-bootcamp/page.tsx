@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AiBootcampLandingPage } from "@/components/ai-bootcamp/LandingPage";
-import { aibInter, aibPoppins } from "@/app/fonts";
+import { aibInter, aibPoppins } from "@/app/fonts/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: '/ai-bootcamp' },

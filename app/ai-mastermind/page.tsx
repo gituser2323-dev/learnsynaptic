@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AiMastermindLandingPage } from "@/components/ai-mastermind/LandingPage";
-import { aibInter, aibPoppins } from "@/app/fonts";
+import { aibInter, aibPoppins } from "@/app/fonts/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ai-mastermind" },

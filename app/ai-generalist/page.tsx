@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AiGeneralistLandingPage } from "@/components/ai-generalist/LandingPage";
-import { aigInter, aigPoppins } from "@/app/fonts";
+import { aigInter, aigPoppins } from "@/app/fonts/landing";
 
 export const metadata: Metadata = {
   alternates: { canonical: '/ai-generalist' },
