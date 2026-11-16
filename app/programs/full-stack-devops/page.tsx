@@ -20,6 +20,8 @@ export const metadata: Metadata = pageMetadata({
   title: 'AI Full Stack + DevOps Course in Pune (6 Months)',
   description: PAGE_DESCRIPTION,
   path: '/programs/full-stack-devops',
+  absoluteTitle: true,
+  defaultImage: false,
   keywords: ['full stack developer course India', 'AI full stack devops training', 'React Node.js course Pune', 'devops training India'],
 });
 

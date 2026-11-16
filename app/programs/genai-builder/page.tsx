@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'GenAI & RAG Course in Pune – 3 Months',
   description: PAGE_DESCRIPTION,
   path: '/programs/genai-builder',
+  defaultImage: false,
   keywords: ['genai course India', 'langchain training', 'AI freelancer course', 'generative AI program Pune'],
 });
 

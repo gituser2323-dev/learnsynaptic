@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'AI Bootcamp for Beginners – 8 Weeks',
   description: PAGE_DESCRIPTION,
   path: '/programs/bootcamp',
+  defaultImage: false,
   keywords: ['AI beginner course India', 'AI bootcamp no experience', 'ChatGPT API course India', 'learn AI from scratch'],
 });
 

@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${slug}`,
     keywords: post.keywords,
     openGraphType: 'article',
+    defaultImage: false,
     openGraphExtra: {
       ...(published ? { publishedTime: published.toISOString() } : {}),
       ...(modified ? { modifiedTime: modified.toISOString() } : {}),

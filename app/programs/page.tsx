@@ -12,6 +12,8 @@ export const metadata: Metadata = pageMetadata({
   description:
     'Compare all 4 LearnSynaptic programs: AI Full Stack Dev + DevOps, GenAI Builder Freelancer, Data Science AI/ML, and AI Beginner Bootcamp. Find the right program for your career.',
   path: '/programs',
+  absoluteTitle: true,
+  defaultImage: false,
 });
 
 const programs = [

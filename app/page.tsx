@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     description: `Build your tech career with LearnSynaptic. Industry-led AI, Full Stack Dev, GenAI, and Data Science programs. Pune-based, training students across India. ${PLACEMENT_RATE} placement rate.`,
     path: '/',
     socialTitle: 'LearnSynaptic — AI & Tech Training for India',
+    defaultImage: false,
   }),
   // The homepage title is already the full brand title; skip the layout's " | LearnSynaptic" template.
   title: { absolute: 'LearnSynaptic — AI, Full Stack & Data Science Training in India' },

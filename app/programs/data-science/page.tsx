@@ -19,6 +19,8 @@ export const metadata: Metadata = pageMetadata({
   title: 'Data Science & AI/ML Course in Pune – 5 Months',
   description: PAGE_DESCRIPTION,
   path: '/programs/data-science',
+  absoluteTitle: true,
+  defaultImage: false,
   keywords: ['data science course India', 'machine learning training Pune', 'AI ML course India', 'data analyst course'],
 });
 
