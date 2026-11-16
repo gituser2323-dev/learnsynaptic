@@ -99,10 +99,9 @@ function VideoCard({
         {showPoster && (
           <Image
             src={t.posterSrc}
-            alt=""
+            alt={`${t.studentName} — LearnSynaptic student video testimonial`}
             fill
             sizes="(max-width: 1024px) 60vw, 480px"
-            aria-hidden
             onError={() => setPosterFailed(true)}
             className="object-cover"
           />

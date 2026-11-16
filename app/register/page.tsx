@@ -13,8 +13,9 @@ export const metadata: Metadata = {
       `Tell us where you want to be. We'll show you the path. Apply for AI, Full Stack Dev, Data Science, or GenAI programs — next cohort ${getLiveCohort().longLabel}.`,
     type: 'website',
   },
+  // Application form / funnel page: kept out of search results and the sitemap.
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 };

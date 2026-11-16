@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import {
   ArrowRight, MapPin, Code2, Users, BookOpen, Zap, CheckCircle2,
@@ -6,13 +7,13 @@ import {
 import { AnimateOnScroll, StaggerContainer, StaggerItem } from '@/components/ui/AnimateOnScroll';
 import { AboutGallery } from '@/components/AboutGallery';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/about' },
-  title: 'About Pratik Sabale — Founder, LearnSynaptic',
+export const metadata: Metadata = pageMetadata({
+  title: 'About Pratik Sabale – Founder & AI Trainer, Pune',
   description:
     'MERN Stack Developer and EdTech founder based in Pune. 3-4 years building real products and training developers. LearnSynaptic is already running — 5+ batches, 200+ students trained.',
+  path: '/about',
   keywords: ['Pratik Sabale', 'LearnSynaptic founder', 'MERN developer trainer Pune', 'EdTech founder India'],
-};
+});
 
 // Timeline dates are placeholders — [EDIT] markers for Pratik to fill exact dates
 const timeline = [

@@ -3,22 +3,30 @@ import Link from 'next/link';
 import { ArrowRight, HelpCircle } from 'lucide-react';
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll';
 import { FAQAccordion } from '@/components/FAQAccordion';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faqGroups } from '@/lib/faq-data';
+import { breadcrumbSchema, faqSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/faq' },
-  title: 'FAQ — Frequently Asked Questions · LearnSynaptic',
+export const metadata: Metadata = pageMetadata({
+  title: 'FAQ – Fees, Batches & Placements',
   description:
     'Common questions about LearnSynaptic programs, pricing, batch structure, refund policy, and what placement support actually includes — answered honestly.',
-  openGraph: {
-    title: 'FAQ — LearnSynaptic',
-    description:
-      'Answers to the most common questions about our AI, Full Stack Dev, and Data Science programs. Programs, Pricing, and Placement — all covered.',
-  },
-};
+  path: '/faq',
+});
 
 export default function FAQPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          faqSchema(faqGroups.flatMap((group) => group.items)),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'FAQ', path: '/faq' },
+          ]),
+        ]}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section
         className="pt-32 pb-14 lg:pt-40 lg:pb-16"

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { PLACEMENT_RATE } from '@/config/site';
 import Link from 'next/link';
 import {
   ArrowRight, TrendingUp, Users, BookOpen, Layers,
@@ -7,13 +9,12 @@ import {
 import { AnimateOnScroll, StaggerContainer, StaggerItem } from '@/components/ui/AnimateOnScroll';
 import VideoTestimonialsSection from '@/components/VideoTestimonialsSection';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/placements' },
-  title: 'Placements & Hiring Outcomes — LearnSynaptic',
-  description:
-    '90% placement rate across 5+ batches. 200+ students trained. See LearnSynaptic graduates placed at top companies across India. Pune-based, pan-India outcomes.',
+export const metadata: Metadata = pageMetadata({
+  title: 'Placements & Hiring Outcomes',
+  description: `${PLACEMENT_RATE} placement rate across 5+ batches. 200+ students trained. See LearnSynaptic graduates placed at top companies across India. Pune-based, pan-India outcomes.`,
+  path: '/placements',
   keywords: ['LearnSynaptic placements', 'tech placements India', 'developer job placement Pune', 'AI course placement rate'],
-};
+});
 
 /*
  * ─────────────────────────────────────────────────────────────────────────────
@@ -277,7 +278,7 @@ export default function PlacementsPage() {
               className="text-lg"
               style={{ color: 'var(--ls-muted)', maxWidth: 540, margin: '0 auto' }}
             >
-              5+ batches completed. 90% of graduates placed or actively earning within
+              5+ batches completed. {PLACEMENT_RATE} of graduates placed or actively earning within
               6 months. Here&apos;s what that looks like in practice.
             </p>
           </AnimateOnScroll>
@@ -291,7 +292,7 @@ export default function PlacementsPage() {
             {[
               { value: '45+', label: 'Batches Completed', Icon: BookOpen },
               { value: '3200+', label: 'Students Trained', Icon: Users },
-              { value: '70%', label: 'Placement Rate', Icon: TrendingUp, green: true },
+              { value: PLACEMENT_RATE, label: 'Placement Rate', Icon: TrendingUp, green: true },
             ].map(({ value, label, Icon, green }) => (
               <StaggerItem key={label}>
                 <div className="flex flex-col items-center">
@@ -544,7 +545,7 @@ export default function PlacementsPage() {
                 <p className="text-sm" style={{ color: 'var(--ls-muted)', maxWidth: 560 }}>
                   We don&apos;t promise guaranteed placement — no honest training program should.
                   What we do promise is genuine, sustained effort: introductions, prep, and
-                  ongoing follow-up until you land. Our 90% rate reflects students who engaged
+                  ongoing follow-up until you land. Our {PLACEMENT_RATE} rate reflects students who engaged
                   actively with the placement process.
                 </p>
               </div>

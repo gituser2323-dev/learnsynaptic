@@ -8,14 +8,19 @@ import { CurriculumAccordion } from '@/components/CurriculumAccordion';
 import { ProgramFAQ } from '@/components/ProgramFAQ';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 import { UpcomingCohorts } from '@/components/UpcomingCohorts';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbSchema, courseSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { PLACEMENT_RATE } from '@/config/site';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/programs/data-science' },
-  title: 'Data Science AI/ML Specialisation — 5 Months | LearnSynaptic',
-  description:
-    'Master Python, machine learning, deep learning, NLP, and Power BI in 5 months. Pune-based Data Science program with 85% placement rate across India.',
+const PAGE_DESCRIPTION = `Master Python, machine learning, deep learning, NLP, and Power BI in 5 months. Pune-based Data Science program with ${PLACEMENT_RATE} placement rate across India.`;
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Data Science & AI/ML Course in Pune – 5 Months',
+  description: PAGE_DESCRIPTION,
+  path: '/programs/data-science',
   keywords: ['data science course India', 'machine learning training Pune', 'AI ML course India', 'data analyst course'],
-};
+});
 
 const curriculum = [
   {
@@ -209,6 +214,21 @@ const faqs = [
 export default function DataSciencePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          courseSchema({
+            name: 'Data Science & AI/ML Course in Pune',
+            description: PAGE_DESCRIPTION,
+            path: '/programs/data-science',
+            duration: 'P5M',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Programs', path: '/programs' },
+            { name: 'Data Science AI/ML', path: '/programs/data-science' },
+          ]),
+        ]}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20" style={{ background: 'var(--ls-hero-bg)' }}>
         <div className="ls-container">
@@ -216,7 +236,7 @@ export default function DataSciencePage() {
             <div className="flex flex-wrap gap-2 mb-4">
               <span className="ls-badge"><Clock size={12} /> 5 Months</span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: '#dcfce7', color: '#166534' }}>
-                85% Placement Rate
+                {PLACEMENT_RATE} Placement Rate
               </span>
             </div>
             <h1 className="mb-4" style={{ maxWidth: 800 }}>Data Science — AI/ML Specialisation</h1>

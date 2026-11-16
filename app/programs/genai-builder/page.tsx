@@ -8,14 +8,19 @@ import { CurriculumAccordion } from '@/components/CurriculumAccordion';
 import { ProgramFAQ } from '@/components/ProgramFAQ';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 import { UpcomingCohorts } from '@/components/UpcomingCohorts';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbSchema, courseSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/programs/genai-builder' },
-  title: 'GenAI Builder → Freelancer Program — 3 Months | LearnSynaptic',
-  description:
-    'Build LangChain apps, RAG systems, and AI chatbots — then launch your freelancing career. 3-month intensive GenAI program from LearnSynaptic. Pune-based, pan-India batches.',
+const PAGE_DESCRIPTION =
+  'Build LangChain apps, RAG systems, and AI chatbots — then launch your freelancing career. 3-month intensive GenAI program from LearnSynaptic. Pune-based, pan-India batches.';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'GenAI & RAG Course in Pune – 3 Months',
+  description: PAGE_DESCRIPTION,
+  path: '/programs/genai-builder',
   keywords: ['genai course India', 'langchain training', 'AI freelancer course', 'generative AI program Pune'],
-};
+});
 
 const curriculum = [
   {
@@ -200,6 +205,21 @@ const faqs = [
 export default function GenAIBuilderPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          courseSchema({
+            name: 'GenAI & RAG Course in Pune',
+            description: PAGE_DESCRIPTION,
+            path: '/programs/genai-builder',
+            duration: 'P3M',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Programs', path: '/programs' },
+            { name: 'GenAI Builder', path: '/programs/genai-builder' },
+          ]),
+        ]}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20" style={{ background: 'var(--ls-hero-bg)' }}>
         <div className="ls-container">

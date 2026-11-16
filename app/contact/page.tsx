@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import { Mail, Phone, MapPin, Globe, ArrowRight } from 'lucide-react';
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll';
 import { ContactForm, CallbackForm } from '@/components/ContactForm';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/contact' },
-  title: 'Contact Us — LearnSynaptic',
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact Us – Free Counselling Call',
   description:
     'Get in touch with the LearnSynaptic team. Ask about programs, book a free counselling session, or request a callback. Pune-based, available pan-India.',
-  openGraph: {
-    title: 'Contact LearnSynaptic',
-    description:
-      'Send us a message, request a free callback, or book a 30-minute counselling session with our team.',
-  },
-};
+  path: '/contact',
+});
 
 /* ── Instagram SVG (lucide-react v1.21 has no social icons) ───────────── */
 function InstagramIcon({ size = 18 }: { size?: number }) {

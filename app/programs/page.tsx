@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import {
   ArrowRight, Clock, TrendingUp, Code2, Brain, Layers, CheckCircle2,
@@ -6,12 +7,12 @@ import {
 import { AnimateOnScroll, StaggerContainer, StaggerItem, HoverCard } from '@/components/ui/AnimateOnScroll';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/programs' },
-  title: 'All Programs — AI, Full Stack & Data Science Courses in India',
+export const metadata: Metadata = pageMetadata({
+  title: 'AI, Full Stack & Data Science Courses in Pune',
   description:
     'Compare all 4 LearnSynaptic programs: AI Full Stack Dev + DevOps, GenAI Builder Freelancer, Data Science AI/ML, and AI Beginner Bootcamp. Find the right program for your career.',
-};
+  path: '/programs',
+});
 
 const programs = [
   {

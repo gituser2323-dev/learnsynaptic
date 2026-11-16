@@ -30,6 +30,10 @@ import { HomepageVideoTeaser } from '@/components/HomepageVideoTeaser';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 import { CompetitiveComparisonTable } from '@/components/ProgramComparisonTable';
 import Image from 'next/image';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { organizationSchema, websiteSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { PLACEMENT_RATE } from '@/config/site';
 
 const currentMonth = new Date().toLocaleString("en-US", {
   month: "long",
@@ -38,22 +42,21 @@ const currentMonth = new Date().toLocaleString("en-US", {
 const heading = `${currentMonth} Admissions Are Now Open`;
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
-  title: 'LearnSynaptic — AI, Full Stack & Data Science Training in India',
-  description:
-    'Build your tech career with LearnSynaptic. Industry-led AI, Full Stack Dev, GenAI, and Data Science programs. Pune-based, training students across India. 85% placement rate.',
-  openGraph: {
-    title: 'LearnSynaptic — AI & Tech Training for India',
-    description:
-      'Structured AI, Full Stack, and Data Science training for students and professionals. Real projects, expert mentors, verified placements.',
-  },
+  ...pageMetadata({
+    title: 'LearnSynaptic — AI, Full Stack & Data Science Training in India',
+    description: `Build your tech career with LearnSynaptic. Industry-led AI, Full Stack Dev, GenAI, and Data Science programs. Pune-based, training students across India. ${PLACEMENT_RATE} placement rate.`,
+    path: '/',
+    socialTitle: 'LearnSynaptic — AI & Tech Training for India',
+  }),
+  // The homepage title is already the full brand title; skip the layout's " | LearnSynaptic" template.
+  title: { absolute: 'LearnSynaptic — AI, Full Stack & Data Science Training in India' },
 };
 
 /* ── Data ─────────────────────────────────────────────────────────────────── */
 
 const stats = [
   { value: '3200+', label: 'Students Trained', Icon: Users },
-  { value: '75%', label: 'Placement Rate', Icon: TrendingUp, green: true },
+  { value: PLACEMENT_RATE, label: 'Placement Rate', Icon: TrendingUp, green: true },
   { value: '60+', label: 'Hiring Partners', Icon: Building2 },
   { value: '50+', label: 'Batches Completed', Icon: BookOpen },
 ];
@@ -292,6 +295,7 @@ const hiringPartners = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={[organizationSchema(), websiteSchema()]} />
       {/* ── 1. Hero ──────────────────────────────────────────────────────── */}
       <HeroSection />
 
@@ -789,7 +793,7 @@ to-[#0D47D9]
                     className="text-4xl font-bold"
                     style={{ color: 'var(--ls-success)', letterSpacing: '-0.02em' }}
                   >
-                    75%
+                    {PLACEMENT_RATE}
                   </span>
                   <span
                     className="text-lg font-semibold"

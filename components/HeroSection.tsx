@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useLeadModal } from "./lead-modal";
 import { getLiveCohort } from "@/lib/cohortDate";
+import { trackEvent } from "@/lib/analytics/trackEvent";
 
 const careers = [
   "AI Full Stack + Devops",
@@ -37,6 +38,11 @@ function AnimatedHeadline() {
   return (
     <div className="mx-auto max-w-3xl lg:mx-0">
       <h1 className="mt-4 max-w-[680px] font-black text-slate-900 text-[1.6rem] sm:text-6xl lg:text-5xl">
+        {/* SEO keyword phrase — visible, de-emphasised text inside the H1 so the
+            heading carries the search terms without altering the styled line below. */}
+        <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-blue-600 sm:text-sm">
+          AI Full Stack, GenAI &amp; Data Science Courses in Pune
+        </span>
         <span className="block">Build The Skill in</span>
 
         <div className="relative mt-0 flex h-[36px] items-center justify-center overflow-hidden text-left sm:h-[56px] sm:justify-center lg:h-[72px] lg:justify-start">
@@ -98,9 +104,15 @@ function TechMarquee() {
               key={`${item.name}-${index}`}
               className="group flex shrink-0 items-center gap-2 rounded-full px-3 py-2 transition-all duration-300 hover:bg-blue-50"
             >
+              {/* Below-the-fold SVG logos: lazy-loaded; the hero <video> poster is the LCP element. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.logo}
-                alt={item.name}
+                alt={`${item.name} logo`}
+                width={28}
+                height={28}
+                loading="lazy"
+                decoding="async"
                 className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-110"
               />
 
@@ -199,7 +211,7 @@ const { openModal } = useLeadModal();
                   Reserve Your Free Demo      <ArrowRight size={18} />
                 </button>
 
-                <button className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border px-6 text-sm font-semibold hover:bg-gray-50 sm:h-14 sm:w-auto sm:px-7 sm:text-base">
+                <button onClick={() => trackEvent("brochure_download", { program: "all", location: "hero" })} className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border px-6 text-sm font-semibold hover:bg-gray-50 sm:h-14 sm:w-auto sm:px-7 sm:text-base">
                   Download Syllabus
                   <Download size={18} />
                 </button>

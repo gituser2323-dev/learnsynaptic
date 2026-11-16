@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import {
   ArrowRight, Clock, CheckCircle2, Code2, Brain, TrendingUp, Layers, MessageCircle,
 } from 'lucide-react';
 import { AnimateOnScroll, StaggerContainer, StaggerItem } from '@/components/ui/AnimateOnScroll';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/pricing' },
-  title: 'Fees & EMI — LearnSynaptic Programs',
+export const metadata: Metadata = pageMetadata({
+  title: 'Course Fees & EMI Options',
   description:
     'LearnSynaptic program details, features, and payment options. 0% EMI available. Book a free counselling call to discuss exact pricing for the program that fits your goals.',
-  openGraph: {
-    title: 'Program Fees & Features — LearnSynaptic',
-    description:
-      'Compare what\'s included in each LearnSynaptic program. Book a free 30-minute call to get exact fees and EMI options.',
-  },
-};
+  path: '/pricing',
+});
 
 const programs = [
   {

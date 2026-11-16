@@ -9,14 +9,19 @@ import { CurriculumAccordion } from '@/components/CurriculumAccordion';
 import { ProgramFAQ } from '@/components/ProgramFAQ';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 import { UpcomingCohorts } from '@/components/UpcomingCohorts';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbSchema, courseSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { PLACEMENT_RATE } from '@/config/site';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/programs/full-stack-devops' },
-  title: 'AI Powered Full Stack Dev + DevOps Course — 6 Months | LearnSynaptic',
-  description:
-    'Master React, Node.js, Docker, AWS, and AI integration in 6 months. Build production-grade AI web apps and CI/CD pipelines. 85% placement rate. Pune-based, pan-India batches.',
+const PAGE_DESCRIPTION = `Master React, Node.js, Docker, AWS, and AI integration in 6 months. Build production-grade AI web apps and CI/CD pipelines. ${PLACEMENT_RATE} placement rate. Pune-based, pan-India batches.`;
+
+export const metadata: Metadata = pageMetadata({
+  title: 'AI Full Stack + DevOps Course in Pune (6 Months)',
+  description: PAGE_DESCRIPTION,
+  path: '/programs/full-stack-devops',
   keywords: ['full stack developer course India', 'AI full stack devops training', 'React Node.js course Pune', 'devops training India'],
-};
+});
 
 const curriculum = [
   {
@@ -229,6 +234,21 @@ const faqs = [
 export default function FullStackDevOpsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          courseSchema({
+            name: 'AI Full Stack + DevOps Course in Pune',
+            description: PAGE_DESCRIPTION,
+            path: '/programs/full-stack-devops',
+            duration: 'P6M',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Programs', path: '/programs' },
+            { name: 'AI Full Stack + DevOps', path: '/programs/full-stack-devops' },
+          ]),
+        ]}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section
         className="pt-32 pb-16 lg:pt-40 lg:pb-20"

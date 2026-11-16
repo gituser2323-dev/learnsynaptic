@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { submitLead } from "@/lib/services/leads/client";
 import { analytics, getAttribution } from "@/lib/services/analytics";
+import { trackEvent } from "@/lib/analytics/trackEvent";
 import type { CreateLeadInput, LeadUtmParams } from "@/lib/services/leads";
 
 /**
@@ -99,6 +100,21 @@ export function useLeadCapture() {
     }
 
     analytics.track(analyticsEvent, analyticsParams);
+    {
+      const meta = lead as unknown as Record<string, unknown>;
+      const str = (v: unknown) => (typeof v === "string" ? v : undefined);
+      trackEvent("lead_form_submit", {
+        program: str(meta.program) ?? str(meta.interestedProgram) ?? str(analyticsParams?.program),
+        form_location: str(meta.source) ?? str(analyticsParams?.location) ?? str(analyticsParams?.source),
+      });
+      // Counselling/callback style submissions also fire their own event.
+      if (/counsel|callback|call|demo/i.test(String(meta.source ?? analyticsParams?.source ?? ""))) {
+        trackEvent("counselling_form_submit", {
+          program: str(meta.program) ?? str(analyticsParams?.program),
+          form_location: str(meta.source) ?? str(analyticsParams?.source),
+        });
+      }
+    }
     void notify?.().catch((err) => console.error("[useLeadCapture] notify() failed:", err));
     setStatus("success");
     return { success: true, leadId: result.lead.id };

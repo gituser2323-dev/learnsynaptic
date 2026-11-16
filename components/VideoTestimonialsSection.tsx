@@ -121,10 +121,9 @@ function TestimonialCard({ testimonial, isActive, onActivate }: CardProps) {
             {showPoster && (
               <Image
                 src={testimonial.posterSrc as string}
-                alt=""
+                alt={`${testimonial.studentName} — LearnSynaptic student video testimonial`}
                 fill
                 sizes="(max-width: 1024px) 50vw, 320px"
-                aria-hidden="true"
                 onError={() => setPosterFailed(true)}
                 className="object-cover"
               />

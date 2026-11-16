@@ -8,14 +8,19 @@ import { CurriculumAccordion } from '@/components/CurriculumAccordion';
 import { ProgramFAQ } from '@/components/ProgramFAQ';
 import { LiveCohortLabel } from '@/components/LiveCohortLabel';
 import { UpcomingCohorts } from '@/components/UpcomingCohorts';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbSchema, courseSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/programs/bootcamp' },
-  title: 'AI Beginner Bootcamp — 8 Weeks | LearnSynaptic',
-  description:
-    'Zero experience to building with AI in 8 weeks. Python, prompt engineering, ChatGPT API, and automation tools. No coding background needed. Pune-based, pan-India batches.',
+const PAGE_DESCRIPTION =
+  'Zero experience to building with AI in 8 weeks. Python, prompt engineering, ChatGPT API, and automation tools. No coding background needed. Pune-based, pan-India batches.';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'AI Bootcamp for Beginners – 8 Weeks',
+  description: PAGE_DESCRIPTION,
+  path: '/programs/bootcamp',
   keywords: ['AI beginner course India', 'AI bootcamp no experience', 'ChatGPT API course India', 'learn AI from scratch'],
-};
+});
 
 const curriculum = [
   {
@@ -185,6 +190,21 @@ const faqs = [
 export default function BootcampPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          courseSchema({
+            name: 'AI Bootcamp for Beginners',
+            description: PAGE_DESCRIPTION,
+            path: '/programs/bootcamp',
+            duration: 'P8W',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Programs', path: '/programs' },
+            { name: 'AI Beginner Bootcamp', path: '/programs/bootcamp' },
+          ]),
+        ]}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20" style={{ background: 'var(--ls-hero-bg)' }}>
         <div className="ls-container">

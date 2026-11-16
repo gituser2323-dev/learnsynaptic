@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
-import { blogPostDate, blogPosts, getPostBySlug, type ContentBlock } from '@/lib/blog-posts';
-import { SITE_URL } from '@/config/site';
+import { blogPostDate, blogPostModifiedDate, blogPosts, getPostBySlug, type ContentBlock } from '@/lib/blog-posts';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedProgramCta } from '@/components/blog/RelatedProgramCta';
+import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/schema';
+import { pageMetadata } from '@/lib/seo/metadata';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -17,18 +20,44 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return {
-    alternates: { canonical: `/blog/${slug}` },
+  const published = blogPostDate(post.publishDate);
+  const modified = blogPostModifiedDate(post);
+  return pageMetadata({
     title: post.title,
     description: post.metaDescription,
+    path: `/blog/${slug}`,
     keywords: post.keywords,
-    openGraph: {
-      title: post.title,
-      description: post.metaDescription,
-      type: 'article',
-      url: `/blog/${slug}`,
+    openGraphType: 'article',
+    openGraphExtra: {
+      ...(published ? { publishedTime: published.toISOString() } : {}),
+      ...(modified ? { modifiedTime: modified.toISOString() } : {}),
+      authors: ['Pratik Sabale'],
     },
-  };
+  });
+}
+
+/** Renders `[label](/internal-path)` markers inside paragraph text as links. */
+function renderInline(text: string) {
+  const parts: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    parts.push(
+      <Link
+        key={match.index}
+        href={match[2]}
+        className="font-semibold underline underline-offset-2 hover:text-[var(--ls-blue-primary)]"
+        style={{ color: 'var(--ls-blue-primary)' }}
+      >
+        {match[1]}
+      </Link>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
 }
 
 function renderBlock(block: ContentBlock, index: number) {
@@ -60,7 +89,7 @@ function renderBlock(block: ContentBlock, index: number) {
           className="mb-5 leading-relaxed"
           style={{ color: 'var(--ls-muted)', fontSize: '1.0625rem' }}
         >
-          {block.text}
+          {block.text ? renderInline(block.text) : null}
         </p>
       );
     case 'ul':
@@ -93,23 +122,27 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.metaDescription,
-    datePublished: (blogPostDate(post.publishDate) ?? new Date()).toISOString(),
-    author: { '@type': 'Organization', name: 'LearnSynaptic', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'LearnSynaptic', url: SITE_URL },
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    keywords: post.keywords?.join(', '),
-  };
+  const published = blogPostDate(post.publishDate) ?? new Date();
+  const modified = blogPostModifiedDate(post) ?? published;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      <JsonLd
+        data={[
+          blogPostingSchema({
+            title: post.title,
+            description: post.metaDescription,
+            slug: post.slug,
+            datePublished: published.toISOString(),
+            dateModified: modified.toISOString(),
+            keywords: post.keywords,
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
       />
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="ls-section" style={{ background: 'var(--ls-hero-bg)' }}>
@@ -184,6 +217,8 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <RelatedProgramCta post={post} />
 
       {/* ── Other posts ──────────────────────────────────────────────────── */}
       <section className="ls-section">

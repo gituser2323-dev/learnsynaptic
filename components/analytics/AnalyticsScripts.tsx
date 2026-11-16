@@ -1,9 +1,12 @@
 "use client";
 
 import Script from "next/script";
+import { GoogleTagManager } from "@next/third-parties/google";
 import {
   GA4_MEASUREMENT_ID,
+  GTM_ID,
   IS_GA4_ENABLED,
+  IS_GTM_ENABLED,
   IS_META_PIXEL_ENABLED,
   META_PIXEL_ID,
 } from "@/config/analytics";
@@ -21,6 +24,7 @@ import {
 export function AnalyticsScripts() {
   return (
     <>
+      {IS_GTM_ENABLED && <GoogleTagManager gtmId={GTM_ID} />}
       {IS_GA4_ENABLED && (
         <>
           <Script

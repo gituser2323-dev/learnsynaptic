@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import { ArrowRight, Quote } from 'lucide-react';
 import { AnimateOnScroll, StaggerContainer, StaggerItem } from '@/components/ui/AnimateOnScroll';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/testimonials' },
-  title: 'Student Testimonials — Real Outcomes from LearnSynaptic',
+export const metadata: Metadata = pageMetadata({
+  title: 'Student Reviews & Career Outcomes',
   description:
     'Read what LearnSynaptic graduates say about their career transitions. Before and after role outcomes from students across AI Full Stack, GenAI Builder, Data Science, and Bootcamp programs.',
+  path: '/testimonials',
   keywords: ['LearnSynaptic reviews', 'student testimonials India', 'tech course reviews Pune', 'AI training outcomes'],
-};
+});
 
 /*
  * PLACEHOLDER / DEMO DATA

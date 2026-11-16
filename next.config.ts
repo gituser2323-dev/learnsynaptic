@@ -145,6 +145,20 @@ const nextConfig: NextConfig = {
   // Removes the `X-Powered-By: Next.js` response header — a few bytes
   // off every response, and one less thing advertising the exact stack.
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        // One canonical host: apex → www (permanent / 308). Matches only the
+        // literal apex host, so staging/preview hosts are never redirected.
+        // Also set this in the Vercel domain settings (see final checklist);
+        // this rule is the in-repo safety net.
+        source: "/:path*",
+        has: [{ type: "host", value: "learnsynaptic.com" }],
+        destination: "https://www.learnsynaptic.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

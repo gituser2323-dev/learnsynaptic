@@ -11,6 +11,8 @@ export interface BlogPost {
   excerpt: string;
   readTime: string;
   publishDate: string;
+  /** Same format as publishDate. Set when a post is materially edited; falls back to publishDate. */
+  updatedDate?: string;
   category: string;
   /** Search phrases this article should rank for. */
   keywords?: string[];
@@ -445,7 +447,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'GenAI engineering rewards a developer-first mindset. If you think in terms of inputs, outputs, and system design — if what excites you is building something a user can interact with — GenAI engineering is more natural. Existing developers (MERN, Python, backend engineers) transition into this track easily because the work is fundamentally about integrating AI components into software systems, not training models from scratch. Non-developers with strong technical curiosity can also succeed here, but the learning curve is steeper because you need to develop programming foundations alongside the AI-specific skills.',
+        text: 'GenAI engineering rewards a developer-first mindset. If you think in terms of inputs, outputs, and system design — if what excites you is building something a user can interact with — GenAI engineering is more natural. Existing developers (MERN, Python, backend engineers) transition into this track easily because the work is fundamentally about integrating AI components into software systems, not training models from scratch. Non-developers with strong technical curiosity can also succeed here, but the learning curve is steeper because you need to develop programming foundations alongside the AI-specific skills. The [GenAI Builder program](/programs/genai-builder) is organised around this path, while the [Data Science AI/ML program](/programs/data-science) covers the analytics-first one.',
       },
       {
         type: 'h2',
@@ -571,7 +573,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The second path is for people who want to build things with AI — applications, tools, automations. This requires some programming foundation, starting with Python, and an understanding of how to interact with AI APIs. This is where most people who say "I want to get into AI" actually want to be. It takes longer than path one but puts you in a position to create things that have standalone value as a product or as a portfolio piece.',
+        text: 'The second path is for people who want to build things with AI — applications, tools, automations. This requires some programming foundation, starting with Python, and an understanding of how to interact with AI APIs. This is where most people who say "I want to get into AI" actually want to be. It takes longer than path one but puts you in a position to create things that have standalone value as a product or as a portfolio piece. The [AI Beginner Bootcamp](/programs/bootcamp) is an 8-week structured route into exactly this path.',
       },
       {
         type: 'p',
@@ -644,7 +646,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The technical implementation involves converting documents into numerical vectors (embeddings) that capture their semantic meaning, storing these vectors in a specialised database, and then searching that database by similarity when a query arrives. The retrieval step finds the chunks of text that are most semantically similar to the question — not just keyword matching, but meaning-level similarity. This is why RAG can find the right passage even when the user does not use the exact words that appear in the document. Building and tuning this pipeline well — choosing the right chunking strategy, evaluating retrieval quality, handling edge cases — is what separates a good AI developer from someone who only knows the theory.',
+        text: 'The technical implementation involves converting documents into numerical vectors (embeddings) that capture their semantic meaning, storing these vectors in a specialised database, and then searching that database by similarity when a query arrives. The retrieval step finds the chunks of text that are most semantically similar to the question — not just keyword matching, but meaning-level similarity. This is why RAG can find the right passage even when the user does not use the exact words that appear in the document. Building and tuning this pipeline well — choosing the right chunking strategy, evaluating retrieval quality, handling edge cases — is what separates a good AI developer from someone who only knows the theory. If you want to build this end to end, the [GenAI Builder program](/programs/genai-builder) covers embeddings, vector storage, and a deployed RAG system.',
       },
     ],
   },
@@ -685,7 +687,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The second concept is CI/CD — Continuous Integration and Continuous Deployment. This is a pipeline that automatically runs every time you push code. It typically does three things in sequence: runs your tests to make sure you did not break anything; builds your application into a deployable artifact (a Docker image, a compiled binary, a bundled static site); and deploys that artifact to a server. The key insight is that this pipeline runs the same way every time, which means human error is removed from the deployment process. GitHub Actions is the most common tool for building these pipelines, and it is easier to get started with than its reputation suggests.',
+        text: 'The second concept is CI/CD — Continuous Integration and Continuous Deployment. This is a pipeline that automatically runs every time you push code. It typically does three things in sequence: runs your tests to make sure you did not break anything; builds your application into a deployable artifact (a Docker image, a compiled binary, a bundled static site); and deploys that artifact to a server. The key insight is that this pipeline runs the same way every time, which means human error is removed from the deployment process. GitHub Actions is the most common tool for building these pipelines, and it is easier to get started with than its reputation suggests. Containers and pipelines like these are core modules of the [AI Full Stack + DevOps program](/programs/full-stack-devops).',
       },
       {
         type: 'p',
@@ -902,4 +904,13 @@ export function blogPostDate(publishDate: string): Date | undefined {
   }
   const parsed = new Date(publishDate);
   return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+}
+
+/**
+ * The post's last-modified date: `updatedDate` when an edit has been
+ * recorded, otherwise the publish date. Drives the sitemap <lastmod> and
+ * the BlogPosting `dateModified`.
+ */
+export function blogPostModifiedDate(post: BlogPost): Date | undefined {
+  return blogPostDate(post.updatedDate ?? post.publishDate);
 }
