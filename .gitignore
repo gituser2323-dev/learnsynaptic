@@ -66,3 +66,6 @@ next-env.d.ts
 
 .storage-uploads-staging/
 
+
+# Local MongoDB data directory — never commit database files
+.mongo-data/
